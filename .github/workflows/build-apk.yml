@@ -1,3 +1,4 @@
+
 name: Build Android APK
 
 on:
@@ -37,13 +38,19 @@ jobs:
         run: |
           npm init -y
           npm install @capacitor/core@6 @capacitor/android@6
-          npm install --save-dev @capacitor/cli@6
+          npm install --save-dev @capacitor/cli@6 @capacitor/assets
 
-      - name: Configure Android app
+      - name: Prepare app icon
+        run: |
+          mkdir -p assets
+          cp icon.png assets/logo.png
+
+      - name: Configure Android
         run: |
           echo '{"appId":"com.muhawil.alsouri","appName":"محول السوري","webDir":"www"}' > capacitor.config.json
           npx cap add android
           npx cap sync android
+          npx @capacitor/assets generate --android --iconBackgroundColor '#064e3b' --splashBackgroundColor '#064e3b'
 
       - name: Build APK
         run: |
