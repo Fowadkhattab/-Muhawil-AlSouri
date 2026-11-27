@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#176b42"><meta name="description" content="محوّل السوري: أسعار العملات والذهب السورية والعالمية تتحدث تلقائياً">
+<title>محوّل السوري</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png" type="image/png"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <img src="icon.png" class="app-icon" alt="أيقونة محوّل السوري">
+  <div class="brand"><h1>محوّل السوري</h1><p>العملات والذهب لحظة بلحظة</p></div>
+  <button id="refreshBtn" class="refresh-btn" title="تحديث الأسعار" aria-label="تحديث الأسعار">⟳</button>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-head"><div><span class="eyebrow">سعر الدولار في السوق السورية</span><h2><strong id="usdSell">—</strong><small> ليرة جديدة</small></h2><p id="usdOld">بالليرة القديمة: —</p></div>
+  <div class="city-box"><label for="citySelect">المدينة</label><select id="citySelect"><option value="damascus">دمشق</option><option value="aleppo">حلب</option><option value="idlib">إدلب</option><option value="hasakah">الحسكة</option></select></div></div>
+  <div class="buy-sell"><div><span>شراء الدولار</span><b id="usdBuy">—</b></div><div><span>مبيع الدولار</span><b id="usdSellSmall">—</b></div></div>
+  <div class="status-line"><span id="liveStatus" class="status-dot">●</span><span id="updatedAt">جارٍ جلب الأسعار...</span><span id="countdown"></span></div>
+</section>
+
+<section class="quick-grid">
+  <article class="quick-card"><span>اليورو</span><b id="eurSell">—</b><small>ليرة جديدة</small></article>
+  <article class="quick-card"><span>الليرة التركية</span><b id="trySell">—</b><small>ليرة جديدة</small></article>
+  <article class="quick-card"><span>الريال السعودي</span><b id="sarSell">—</b><small>ليرة جديدة</small></article>
+  <article class="quick-card"><span>الدرهم الإماراتي</span><b id="aedSell">—</b><small>ليرة جديدة</small></article>
+</section>
+
+<nav class="tabs">
+<button class="tab active" data-tab="convert">تحويل العملات</button><button class="tab" data-tab="gold">الذهب</button><button class="tab" data-tab="rates">كل العملات</button><button class="tab" data-tab="calculator">الحاسبة</button>
+</nav>
+
+<section class="panel active" id="convert">
+<h2>تحويل العملات</h2>
+<div class="field"><label for="amount">المبلغ</label><input id="amount" type="number" inputmode="decimal" value="1" min="0"></div>
+<div class="field"><label for="fromCurrency">من</label><select id="fromCurrency"><option value="USD">دولار أمريكي</option><option value="SYP_NEW">ليرة سورية جديدة</option><option value="SYP_OLD">ليرة سورية قديمة</option></select></div>
+<div class="swap-row"><button id="swapBtn" class="secondary">⇅ تبديل العملتين</button></div>
+<div class="field"><label for="toCurrency">إلى</label><select id="toCurrency"><option value="SYP_NEW">ليرة سورية جديدة</option><option value="USD">دولار أمريكي</option><option value="SYP_OLD">ليرة سورية قديمة</option></select></div>
+<button class="primary" id="convertBtn">احسب التحويل</button>
+<div class="result"><small>النتيجة التقريبية بسعر السوق الوسطي</small><strong id="conversionResult">—</strong><span id="conversionNote">تُستخدم أحدث الأسعار المحمّلة تلقائياً</span></div>
+</section>
+
+<section class="panel" id="gold">
+<h2>أسعار الذهب في سوريا والعالم</h2>
+<div class="gold-summary">
+ <article><span>أونصة الذهب عالمياً</span><b id="ounceUsd">—</b><small>دولار أمريكي</small></article>
+ <article><span>غرام 24 عالمياً</span><b id="worldGram">—</b><small>دولار أمريكي</small></article>
+</div>
+<h3>السوق السورية — دمشق/المدينة المختارة</h3>
+<div class="gold-table">
+<div class="gold-row heading"><span>العيار</span><span>شراء الغرام</span><span>مبيع الغرام</span></div>
+<div class="gold-row"><b>24</b><span id="g24buy">—</span><span id="g24sell">—</span></div>
+<div class="gold-row"><b>21</b><span id="g21buy">—</span><span id="g21sell">—</span></div>
+<div class="gold-row"><b>18</b><span id="g18buy">—</span><span id="g18sell">—</span></div>
+</div>
+<p class="muted tiny">الأسعار المحلية بالليرة السورية الجديدة للغرام. الأونصة الترويسية = 31.1035 غرام. الأسعار استرشادية وقد تختلف بين المحلات ولا تشمل أجور الصياغة.</p>
+<div class="divider"></div>
+<h3>احسب قيمة الذهب</h3>
+<div class="field"><label for="goldWeight">الوزن بالغرام</label><input id="goldWeight" type="number" min="0" step="0.01" value="1"></div>
+<div class="field"><label for="goldKarat">العيار</label><select id="goldKarat"><option value="24">24</option><option value="21" selected>21</option><option value="18">18</option></select></div>
+<button class="primary" id="goldCalc">احسب قيمة الوزن بسعر المبيع</button>
+<div class="result"><small>القيمة التقديرية</small><strong id="goldResult">—</strong></div>
+</section>
+
+<section class="panel" id="rates">
+<h2>أسعار العملات في السوق السورية</h2><p class="muted">الأسعار بالليرة السورية الجديدة لكل وحدة من العملة الأجنبية.</p>
+<div id="ratesList" class="rates-list"><p class="muted">جارٍ تحميل الأسعار...</p></div>
+</section>
+
+<section class="panel" id="calculator">
+<h2>الآلة الحاسبة</h2><input id="calcDisplay" class="calc-display" placeholder="0" readonly>
+<div class="calc-grid">
+<button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button><button class="op" data-key="/">÷</button>
+<button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button><button class="op" data-key="*">×</button>
+<button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button class="op" data-key="-">−</button>
+<button data-key="0">0</button><button data-key=".">.</button><button class="clear" data-key="C">مسح</button><button class="op" data-key="+">+</button>
+<button class="equal" data-key="=">احسب</button></div>
+</section>
+</main>
+<footer>محوّل السوري • الأسعار من <a href="https://liraty.com/developers" target="_blank" rel="noopener">Liraty API</a> • تحديث تلقائي كل 5 دقائق</footer>
+<script src="app.js"></script><script>if('serviceWorker'in navigator){addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script>
+</body></html>

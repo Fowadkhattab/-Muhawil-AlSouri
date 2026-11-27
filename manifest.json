@@ -1,0 +1,20 @@
+{
+  "name": "محوّل السوري",
+  "short_name": "محوّل السوري",
+  "description": "أسعار العملات والذهب السورية والعالمية بتحديث تلقائي",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7f5",
+  "theme_color": "#176b42",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
