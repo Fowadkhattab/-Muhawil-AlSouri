@@ -49,6 +49,18 @@ jobs:
           npx cap sync android
           npx capacitor-assets generate --android
 
+          # Keep the repository's original icon artwork for Android launcher icons.
+          # Replace generated legacy launcher bitmaps with the untouched source artwork.
+          find android/app/src/main/res -type f \\( -name 'ic_launcher.png' -o -name 'ic_launcher_round.png' \\) | while read -r target; do
+            dimensions="$(identify -format '%wx%h' "$target")"
+            convert icon.png -resize "$dimensions!" "$target"
+          done
+
+          # Prefer the exact bitmap launcher icons above over generated adaptive
+          # foreground/background compositions that can crop or reframe the artwork.
+          rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+
       - name: Configure release signing when secrets exist
         id: signing
         env:
