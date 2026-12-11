@@ -90,7 +90,7 @@ function updateConversion(){
 }
 document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));btn.classList.add('active');$(btn.dataset.tab).classList.add('active')}));
 $('refreshBtn').addEventListener('click',refreshPrices);
-$('citySelect').addEventListener('change',()=>{latest=null;gold=null;refreshPrices()});
+$('citySelect').addEventListener('change',()=>{latest=null;gold=null;marketTrend={usd:null,gold:null};refreshPrices()});
 $('convertBtn').addEventListener('click',updateConversion);$('amount').addEventListener('input',()=>{const field=$('amount');let value=field.value.replace(/[^0-9.]/g,'');const dot=value.indexOf('.');if(dot!==-1)value=value.slice(0,dot+1)+value.slice(dot+1).replace(/\./g,'');field.value=value;updateConversion()});$('fromCurrency').addEventListener('change',updateConversion);$('toCurrency').addEventListener('change',updateConversion);
 $('swapBtn').addEventListener('click',()=>{const a=$('fromCurrency').value;$('fromCurrency').value=$('toCurrency').value;$('toCurrency').value=a;updateConversion()});
 $('goldCalc').addEventListener('click',()=>{const g=goldItem('G'+$('goldKarat').value),w=Number($('goldWeight').value);$('goldResult').textContent=g&&w>=0?fmt(w*safeNum(g.sell))+' ليرة سورية جديدة':'سعر هذا العيار غير متاح حالياً'});
