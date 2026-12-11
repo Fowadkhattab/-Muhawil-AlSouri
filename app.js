@@ -3,20 +3,38 @@ const API='https://liraty.com/api/v1';
 const REFRESH_MS=5*60*1000;
 const OLD_FACTOR=100;
 const names={USD:'الدولار الأمريكي',EUR:'اليورو',TRY:'الليرة التركية',SAR:'الريال السعودي',AED:'الدرهم الإماراتي',GBP:'الجنيه الإسترليني',EGP:'الجنيه المصري',JOD:'الدينار الأردني',KWD:'الدينار الكويتي',QAR:'الريال القطري',BHD:'الدينار البحريني',OMR:'الريال العُماني',IQD:'الدينار العراقي',LBP:'الليرة اللبنانية',CNY:'اليوان الصيني',CHF:'الفرنك السويسري',CAD:'الدولار الكندي',AUD:'الدولار الأسترالي',JPY:'الين الياباني'};
-let latest=null,gold=null,lastFetch=0,nextTick=null;
+let latest=null,gold=null,lastFetch=0,nextTick=null,marketTrend={usd:null,gold:null};
 const fmt=n=>Number(n).toLocaleString('ar',{maximumFractionDigits:2});
 const safeNum=n=>Number.isFinite(Number(n))?Number(n):0;
+function percentMove(oldValue,newValue){
+ const a=Number(oldValue),b=Number(newValue);
+ if(!Number.isFinite(a)||!Number.isFinite(b)||a===0)return null;
+ return ((b-a)/a)*100;
+}
+function trendMarkup(value){
+ if(value===null||value===undefined||!Number.isFinite(Number(value)))return '<span class="trend unavailable">بانتظار مقارنة تحديثين</span>';
+ const n=Number(value);
+ if(n>0)return '<span class="trend up">▲ ارتفاع '+fmt(Math.abs(n))+'%</span>';
+ if(n<0)return '<span class="trend down">▼ انخفاض '+fmt(Math.abs(n))+'%</span>';
+ return '<span class="trend flat">● ثابت 0.00%</span>';
+}
 function setStatus(message,error=false){$('updatedAt').textContent=message;$('liveStatus').classList.toggle('error',error)}
 function city(){return $('citySelect').value}
 async function getJSON(url){const res=await fetch(url,{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);return res.json()}
-function saveSnapshot(){try{localStorage.setItem('muhawilLiveSnapshot',JSON.stringify({latest,gold,lastFetch,city:city()}))}catch(e){}}
-function loadSnapshot(){try{const x=JSON.parse(localStorage.getItem('muhawilLiveSnapshot')||'null');if(x&&x.latest){latest=x.latest;gold=x.gold;lastFetch=x.lastFetch||0;renderAll();setStatus('آخر بيانات محفوظة: '+new Date(lastFetch).toLocaleString('ar')+' — قد لا تكون حديثة',true)}}catch(e){}}
+function saveSnapshot(){try{localStorage.setItem('muhawilLiveSnapshot',JSON.stringify({latest,gold,lastFetch,city:city(),marketTrend}))}catch(e){}}
+function loadSnapshot(){try{const x=JSON.parse(localStorage.getItem('muhawilLiveSnapshot')||'null');if(x&&x.latest){latest=x.latest;gold=x.gold;lastFetch=x.lastFetch||0;marketTrend=x.marketTrend||{usd:null,gold:null};renderAll();setStatus('آخر بيانات محفوظة: '+new Date(lastFetch).toLocaleString('ar')+' — قد لا تكون حديثة',true)}}catch(e){}}
 async function refreshPrices(){
   $('refreshBtn').disabled=true;$('refreshBtn').classList.add('spinning');setStatus('جارٍ تحديث الأسعار...');
   try{
     const c=encodeURIComponent(city());
     const [ratesData,goldData]=await Promise.all([getJSON(`${API}/latest?city=${c}`),getJSON(`${API}/gold?city=${c}`)]);
     if(!Array.isArray(ratesData.rates)||!Array.isArray(goldData.items))throw new Error('صيغة البيانات غير متوقعة');
+    const oldUsd=latest?.rates?.find(x=>x.code==='USD');
+    const newUsd=ratesData.rates.find(x=>x.code==='USD');
+    const oldGold=gold?.items?.find(x=>x.code==='G21');
+    const newGold=goldData.items.find(x=>x.code==='G21');
+    if(oldUsd&&newUsd)marketTrend.usd=percentMove((Number(oldUsd.buy)+Number(oldUsd.sell))/2,(Number(newUsd.buy)+Number(newUsd.sell))/2);
+    if(oldGold&&newGold)marketTrend.gold=percentMove((Number(oldGold.buy)+Number(oldGold.sell))/2,(Number(newGold.buy)+Number(newGold.sell))/2);
     latest=ratesData;gold=goldData;lastFetch=Date.now();saveSnapshot();renderAll();
     const sourceTime=ratesData.updated_at||goldData.updated_at;
     setStatus('آخر تحديث من المصدر: '+(sourceTime?new Date(sourceTime).toLocaleString('ar'):'الآن'));
@@ -29,8 +47,12 @@ function rate(code){return latest?.rates?.find(x=>x.code===code)}
 function goldItem(code){return gold?.items?.find(x=>x.code===code)}
 function renderHome(){
  const usd=rate('USD'),eur=rate('EUR'),tryr=rate('TRY'),sar=rate('SAR'),aed=rate('AED');
- $('usdSell').textContent=usd?fmt(usd.sell):'—';$('usdOld').textContent='بالليرة القديمة: '+(usd?fmt(usd.sell*OLD_FACTOR):'—');
- $('usdBuy').textContent=usd?fmt(usd.buy):'—';$('usdSellSmall').textContent=usd?fmt(usd.sell):'—';
+ $('usdBuy').textContent=usd?fmt(usd.buy):'—';
+ $('usdBuyOld').textContent=usd?'قديم: '+fmt(usd.buy*OLD_FACTOR):'قديم: —';
+ $('usdSellSmall').textContent=usd?fmt(usd.sell):'—';
+ $('usdSellOld').textContent=usd?'قديم: '+fmt(usd.sell*OLD_FACTOR):'قديم: —';
+ $('usdTrend').innerHTML=trendMarkup(marketTrend.usd);
+ $('goldTrend').innerHTML=trendMarkup(marketTrend.gold);
  $('eurSell').textContent=eur?fmt(eur.sell):'—';$('trySell').textContent=tryr?fmt(tryr.sell):'—';$('sarSell').textContent=sar?fmt(sar.sell):'—';$('aedSell').textContent=aed?fmt(aed.sell):'—';
 }
 function renderRates(){
@@ -41,6 +63,7 @@ function renderGold(){
  const ounce=safeNum(gold?.ounce_usd),gram=ounce/31.1034768;
  $('ounceUsd').textContent=ounce?fmt(ounce):'—';$('worldGram').textContent=ounce?fmt(gram):'—';
  for(const k of ['24','21','18']){const g=goldItem('G'+k);$('g'+k+'buy').textContent=g?fmt(g.buy):'—';$('g'+k+'sell').textContent=g?fmt(g.sell):'—'}
+ $('goldTrendDetail').innerHTML=trendMarkup(marketTrend.gold);
 }
 function populateCurrencySelects(){
  const currencies=latest?.rates||[];
