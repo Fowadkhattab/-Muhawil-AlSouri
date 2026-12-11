@@ -51,7 +51,7 @@ jobs:
 
           # Keep the repository's original icon artwork for Android launcher icons.
           # Replace generated legacy launcher bitmaps with the untouched source artwork.
-          find android/app/src/main/res -type f \\( -name 'ic_launcher.png' -o -name 'ic_launcher_round.png' \\) | while read -r target; do
+          find android/app/src/main/res -type f \( -name 'ic_launcher.png' -o -name 'ic_launcher_round.png' \\) | while read -r target; do
             dimensions="$(identify -format '%wx%h' "$target")"
             convert icon.png -resize "$dimensions!" "$target"
           done
