@@ -9,3 +9,17 @@ main{max-width:900px;margin:16px auto;padding:0 13px}.hero{background:#fff;borde
 .result{margin-top:14px;padding:14px;border-radius:13px;background:var(--pale);display:flex;flex-direction:column;gap:4px}.result small,.result span,.muted{color:var(--muted);font-size:12px}.result strong{color:var(--green);font-size:22px;overflow-wrap:anywhere}.gold-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gold-summary article{background:var(--pale);border-radius:13px;padding:13px;display:flex;flex-direction:column;gap:4px}.gold-summary span,.gold-summary small{font-size:11px;color:var(--muted)}.gold-summary b{font-size:21px;color:var(--green)}.gold-table{border:1px solid var(--line);border-radius:12px;overflow:hidden}.gold-row{display:grid;grid-template-columns:.6fr 1fr 1fr;text-align:center;padding:11px 6px;border-bottom:1px solid var(--line);font-size:13px}.gold-row:last-child{border-bottom:0}.gold-row.heading{background:var(--pale);font-weight:700;color:var(--green);font-size:12px}.divider{height:1px;background:var(--line);margin:18px 0}.tiny{font-size:11px!important}.rates-list{display:flex;flex-direction:column}.rate-item{display:flex;justify-content:space-between;gap:8px;padding:11px 2px;border-bottom:1px solid var(--line);font-size:13px}.rate-item:last-child{border:0}.rate-item b{color:var(--green)}.rate-item small{display:block;color:var(--muted);font-size:10px}.calc-display{width:100%;height:58px;text-align:left;font-size:25px;border:1px solid var(--line);border-radius:11px;padding:10px;margin-bottom:10px}.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.calc-grid button{border:1px solid var(--line);background:#f8fbf9;border-radius:12px;padding:14px 5px;font-size:18px}.calc-grid .op{background:var(--pale);color:var(--green);font-weight:bold}.calc-grid .clear{color:#a33}.calc-grid .equal{grid-column:span 4;background:var(--green);color:#fff;border:0}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}footer a{color:var(--green)}
 @media(max-width:600px){.quick-grid{grid-template-columns:repeat(2,1fr)}.hero-head{align-items:flex-start}.hero h2{font-size:29px}.buy-sell div{flex-direction:column;align-items:flex-start}.gold-row{font-size:12px}}
+
+/* Home market summary and direction indicators */
+.usd-title{font-size:23px!important;margin:5px 0!important}
+.buy-sell .price-side{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:13px}
+.price-side span{font-size:12px;color:var(--muted)}
+.price-side b{font-size:22px;color:var(--green);font-weight:800;direction:rtl}
+.price-side small{font-size:11px;color:var(--muted)}
+.market-trends{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.market-trends>div{background:#f8faf8;border:1px solid var(--line);border-radius:11px;padding:9px 10px;display:flex;flex-direction:column;gap:5px}
+.market-trends>div>span:first-child{font-size:11px;color:var(--muted)}
+.trend{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;white-space:nowrap}
+.trend.up{color:#16834a}.trend.down{color:#c0392b}.trend.flat{color:#7a8580}.trend.unavailable{color:var(--muted);font-weight:600}
+.gold-trend-detail{margin:0 0 9px;padding:8px 10px;background:#f8faf8;border:1px solid var(--line);border-radius:10px}
+@media(max-width:600px){.market-trends{grid-template-columns:1fr 1fr}.price-side b{font-size:19px}}
