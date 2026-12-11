@@ -15,9 +15,13 @@
 </header>
 <main>
 <section class="hero">
-  <div class="hero-head"><div><span class="eyebrow">سعر الدولار في السوق السورية</span><h2><strong id="usdSell">—</strong><small> ليرة جديدة</small></h2><p id="usdOld">بالليرة القديمة: —</p></div>
+  <div class="hero-head"><div><span class="eyebrow">سعر الدولار في السوق السورية</span><h2 class="usd-title">شراء ومبيع الدولار</h2><p>بالليرة السورية الجديدة والقديمة</p></div>
   <div class="city-box"><label for="citySelect">المدينة</label><select id="citySelect"><option value="damascus">دمشق</option><option value="aleppo">حلب</option><option value="idlib">إدلب</option><option value="hasakah">الحسكة</option></select></div></div>
-  <div class="buy-sell"><div><span>شراء الدولار</span><b id="usdBuy">—</b></div><div><span>مبيع الدولار</span><b id="usdSellSmall">—</b></div></div>
+  <div class="buy-sell">
+    <div class="price-side"><span>شراء الدولار</span><b id="usdBuy">—</b><small id="usdBuyOld">قديم: —</small></div>
+    <div class="price-side"><span>مبيع الدولار</span><b id="usdSellSmall">—</b><small id="usdSellOld">قديم: —</small></div>
+  </div>
+  <div class="market-trends"><div><span>حركة الدولار</span><span id="usdTrend" class="trend-slot">—</span></div><div><span>حركة الذهب عيار 21</span><span id="goldTrend" class="trend-slot">—</span></div></div>
   <div class="status-line"><span id="liveStatus" class="status-dot">●</span><span id="updatedAt">جارٍ جلب الأسعار...</span><span id="countdown"></span></div>
 </section>
 
@@ -49,6 +53,7 @@
  <article><span>غرام 24 عالمياً</span><b id="worldGram">—</b><small>دولار أمريكي</small></article>
 </div>
 <h3>السوق السورية — دمشق/المدينة المختارة</h3>
+<div id="goldTrendDetail" class="gold-trend-detail">—</div>
 <div class="gold-table">
 <div class="gold-row heading"><span>العيار</span><span>شراء الغرام</span><span>مبيع الغرام</span></div>
 <div class="gold-row"><b>24</b><span id="g24buy">—</span><span id="g24sell">—</span></div>
